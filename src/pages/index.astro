@@ -1,0 +1,158 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getPosts, time } from '../lib/content.js';
+import { withBase } from '../lib/paths.js';
+const posts = (await getPosts()).sort(
+  (a, b) => Date.parse(a.metadata.startsAt) - Date.parse(b.metadata.startsAt),
+);
+const slots = [...new Set(posts.map((p) => p.metadata.startsAt))];
+---
+
+<Layout>
+  <section class="event-poster">
+    <div class="event-location">
+      <span>ONE DAY. MANY WAYS TO THINK.</span>
+      <span>14 MAY 2027 · ZURICH</span>
+    </div>
+    <div class="poster-content">
+      <h1>
+        A day for
+        <br />
+        <em>curious</em>
+        <br />
+        people<span>.</span>
+      </h1>
+      <aside class="event-ticket">
+        <div class="ticket-star" aria-hidden="true">
+          ✳
+        </div>
+        <p>
+          Make something.
+          <br />
+          Question something.
+          <br />
+          Meet someone.
+        </p>
+        <div>
+          <strong>14.05.27</strong>
+          <span>DESIGN · IDEAS · GOOD COMPANY</span>
+        </div>
+        <a href="#collection">Explore the program</a>
+      </aside>
+    </div>
+    <div class="poster-bottom">
+      <p>
+        A fictional gathering for people who make things
+        <br />
+        and care about how they are made.
+      </p>
+      <span>MAKE / THINK / TOGETHER</span>
+    </div>
+  </section>
+  <section class="event-intro container">
+    <span class="eyebrow">LESS SCROLLING. MORE SPARKS.</span>
+    <h2>
+      Come for a fresh idea.
+      <br />
+      Leave with a new question.
+    </h2>
+    <p>
+      Talks that open a door. Workshops that get your hands moving. Space
+      between sessions for the conversation you did not plan.
+    </p>
+  </section>
+  <section class="agenda-section container" id="collection">
+    <div class="agenda-heading">
+      <div>
+        <span class="eyebrow">YOUR DAY, YOUR DIRECTION</span>
+        <h2>The program</h2>
+      </div>
+      <p>
+        Friday, 14 May 2027
+        <br />
+        All times Europe/Zurich (CEST)
+      </p>
+    </div>
+    <div class="controls track-controls" data-controls hidden>
+      {['all', 'Make', 'Think'].map((t) => (
+        <button
+          type="button"
+          data-group="track"
+          data-filter={t}
+          aria-pressed={t === 'all'}
+        >
+          {t === 'all' ? 'The whole day' : t + ' track'}
+        </button>
+      ))}
+      <span class="result-count" data-results aria-live="polite"></span>
+    </div>
+    <div class="schedule">
+      {slots.map((slot) => (
+        <section class="schedule-slot" data-entry-group>
+          <h3>
+            <time datetime={slot}>{time(slot)}</time>
+          </h3>
+          <div class="session-columns">
+            {posts
+              .filter((p) => p.metadata.startsAt === slot)
+              .map((p) => (
+                <article
+                  class={'session session-' + p.metadata.track.toLowerCase()}
+                  data-entry
+                  data-track={p.metadata.track}
+                >
+                  <div class="session-meta">
+                    <span>{p.metadata.track}</span>
+                    <span>
+                      {p.metadata.format} ·{' '}
+                      {Math.round(
+                        (Date.parse(p.metadata.endsAt) -
+                          Date.parse(p.metadata.startsAt)) /
+                          60000,
+                      )}{' '}
+                      min
+                    </span>
+                  </div>
+                  <h4>
+                    <a href={withBase('/sessions/' + p.slug + '/')}>
+                      {p.title}
+                    </a>
+                  </h4>
+                  <p>{p.summary}</p>
+                  <div class="session-speaker">
+                    <span class="speaker-monogram" aria-hidden="true">
+                      {p.metadata.speaker
+                        .split(' ')
+                        .map((n) => n[0])
+                        .join('')}
+                    </span>
+                    <span>{p.metadata.speaker}</span>
+                    <time datetime={p.metadata.endsAt}>
+                      Until {time(p.metadata.endsAt)}
+                    </time>
+                  </div>
+                </article>
+              ))}
+          </div>
+        </section>
+      ))}
+    </div>
+    <p class="empty" data-empty hidden>
+      No sessions on this track.
+    </p>
+  </section>
+  <section class="gather-close container">
+    <h2>
+      See you
+      <br />
+      <em>around the table.</em>
+    </h2>
+    <p>
+      This is an original fictional event. Use the starter to publish your own
+      program, session pages, and speaker details from Whiz.
+    </p>
+    <a class="button" href="https://github.com/whizblog/gather">
+      Build your gathering
+    </a>
+  </section>
+</Layout>

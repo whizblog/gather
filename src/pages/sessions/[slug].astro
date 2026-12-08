@@ -1,0 +1,54 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getPosts, formatDate, time, money } from '../../lib/content.js';
+import { withBase } from '../../lib/paths.js';
+import { renderMarkdown } from '../../../lib/markdown.mjs';
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post, posts },
+  }));
+}
+const { post, posts } = Astro.props;
+---
+
+<Layout title={post.title} description={post.summary}>
+  <section class="container session-detail">
+    <a class="back" href={withBase('/#collection')}>
+      The whole program
+    </a>
+    <div class="session-detail-grid">
+      <article>
+        <span class="eyebrow">
+          {post.metadata.track} TRACK / {post.metadata.format}
+        </span>
+        <h1>{post.title}</h1>
+        <p class="dek">{post.summary}</p>
+        <div class="prose" set:html={renderMarkdown(post.content)} />
+      </article>
+      <aside class="speaker-ticket">
+        <span class="speaker-monogram" aria-hidden="true">
+          {post.metadata.speaker
+            .split(' ')
+            .map((n) => n[0])
+            .join('')}
+        </span>
+        <h2>{post.metadata.speaker}</h2>
+        <dl>
+          <dt>When</dt>
+          <dd>
+            14 May 2027
+            <br />
+            {time(post.metadata.startsAt)} – {time(post.metadata.endsAt)} CEST
+          </dd>
+          <dt>Track</dt>
+          <dd>{post.metadata.track}</dd>
+          <dt>Format</dt>
+          <dd>{post.metadata.format}</dd>
+        </dl>
+        <p>Original fictional speaker and session.</p>
+      </aside>
+    </div>
+  </section>
+</Layout>

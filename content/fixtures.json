@@ -1,0 +1,107 @@
+[
+  {
+    "slug": "gather-opening",
+    "title": "Make room for better questions",
+    "summary": "An opening conversation about curiosity, constraints, and useful work.",
+    "content": "## Start with a question\n\nWhat makes a gathering useful? This fictional opening explores how a better question can change a project before its first sketch.\n\n### Take away\n\nA short question-writing exercise for the beginning of your next team conversation.\n\nAll speakers and program details are original fictional sample content.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-28T09:00:00Z",
+    "tags": ["starter-gather"],
+    "metadata": {
+      "starter": "gather",
+      "kind": "session",
+      "startsAt": "2027-05-14T09:30:00+02:00",
+      "endsAt": "2027-05-14T10:15:00+02:00",
+      "track": "Think",
+      "speaker": "Alex Rowan",
+      "format": "Opening talk"
+    }
+  },
+  {
+    "slug": "gather-paper-prototypes",
+    "title": "A prototype you can hold",
+    "summary": "Build an interaction with paper, tape, and a clear question.",
+    "content": "## Learn by making\n\nTurn an assumption into something another person can try. No design software required.\n\n### The session\n\nBring a question. Sketch a path through it. Test it with a partner, then make one useful change.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-25T09:00:00Z",
+    "tags": ["starter-gather"],
+    "metadata": {
+      "starter": "gather",
+      "kind": "session",
+      "startsAt": "2027-05-14T10:30:00+02:00",
+      "endsAt": "2027-05-14T11:30:00+02:00",
+      "track": "Make",
+      "speaker": "Jules Park",
+      "format": "Workshop"
+    }
+  },
+  {
+    "slug": "gather-quiet-internet",
+    "title": "A quieter kind of internet",
+    "summary": "Design for attention rather than interruption.",
+    "content": "## Make space to read\n\nA conversation about calm interfaces, independent publishing, and the choices that make a website pleasant to return to.\n\n### Questions to explore\n\n- What should an interface leave out?\n- How can content carry the experience?\n- What does a good stopping point look like?",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-22T09:00:00Z",
+    "tags": ["starter-gather"],
+    "metadata": {
+      "starter": "gather",
+      "kind": "session",
+      "startsAt": "2027-05-14T10:30:00+02:00",
+      "endsAt": "2027-05-14T11:15:00+02:00",
+      "track": "Think",
+      "speaker": "Sam Linden",
+      "format": "Conversation"
+    }
+  },
+  {
+    "slug": "gather-content-systems",
+    "title": "Give your content a shape",
+    "summary": "Turn a handful of writing into a flexible content system.",
+    "content": "## Words with a little structure\n\nMap a collection of articles into a guide, a program, or a portfolio. Use Markdown and small metadata fields to separate content from presentation.\n\n### Take away\n\nA simple content model and a plan for rendering it in more than one way.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-19T09:00:00Z",
+    "tags": ["starter-gather"],
+    "metadata": {
+      "starter": "gather",
+      "kind": "session",
+      "startsAt": "2027-05-14T13:00:00+02:00",
+      "endsAt": "2027-05-14T14:00:00+02:00",
+      "track": "Make",
+      "speaker": "Devon Moss",
+      "format": "Workshop"
+    }
+  },
+  {
+    "slug": "gather-good-enough",
+    "title": "The useful art of enough",
+    "summary": "Shipping work with care and knowing when to stop.",
+    "content": "## Finish something useful\n\nA project can always be larger. What does it need to become helpful to someone else?\n\nWe close the day with making scope concrete, choosing a clear finish line, and leaving a sensible next step.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-16T09:00:00Z",
+    "tags": ["starter-gather"],
+    "metadata": {
+      "starter": "gather",
+      "kind": "session",
+      "startsAt": "2027-05-14T14:15:00+02:00",
+      "endsAt": "2027-05-14T15:00:00+02:00",
+      "track": "Think",
+      "speaker": "Robin Hale",
+      "format": "Closing talk"
+    }
+  }
+]
