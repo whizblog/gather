@@ -11,6 +11,9 @@ if (controls) {
     for (const entry of entries) {
       entry.hidden = !(
         entry.textContent.toLocaleLowerCase().includes(query) &&
+        (!document.getElementById('my-agenda').checked ||
+          entry.querySelector('[data-agenda]').getAttribute('aria-pressed') ===
+            'true') &&
         Object.entries(choices).every(
           ([group, value]) =>
             value === 'all' ||
@@ -38,5 +41,6 @@ if (controls) {
       update();
     });
   search?.addEventListener('input', update);
+  document.addEventListener('task:filter', update);
   update();
 }

@@ -9,69 +9,16 @@ const slots = [...new Set(posts.map((p) => p.metadata.startsAt))];
 ---
 
 <Layout>
-  <section class="event-poster">
-    <div class="event-location">
-      <span>ONE DAY. MANY WAYS TO THINK.</span>
-      <span>14 MAY 2027 · ZURICH</span>
-    </div>
-    <div class="poster-content">
-      <h1>
-        A day for
-        <br />
-        <em>curious</em>
-        <br />
-        people<span>.</span>
-      </h1>
-      <aside class="event-ticket">
-        <div class="ticket-star" aria-hidden="true">
-          ✳
-        </div>
-        <p>
-          Make something.
-          <br />
-          Question something.
-          <br />
-          Meet someone.
-        </p>
-        <div>
-          <strong>14.05.27</strong>
-          <span>DESIGN · IDEAS · GOOD COMPANY</span>
-        </div>
-        <a href="#collection">Explore the program</a>
-      </aside>
-    </div>
-    <div class="poster-bottom">
-      <p>
-        A fictional gathering for people who make things
-        <br />
-        and care about how they are made.
-      </p>
-      <span>MAKE / THINK / TOGETHER</span>
-    </div>
-  </section>
-  <section class="event-intro container">
-    <span class="eyebrow">LESS SCROLLING. MORE SPARKS.</span>
-    <h2>
-      Come for a fresh idea.
-      <br />
-      Leave with a new question.
-    </h2>
-    <p>
-      Talks that open a door. Workshops that get your hands moving. Space
-      between sessions for the conversation you did not plan.
-    </p>
-  </section>
   <section class="agenda-section container" id="collection">
-    <div class="agenda-heading">
-      <div>
-        <span class="eyebrow">YOUR DAY, YOUR DIRECTION</span>
-        <h2>The program</h2>
+    <div class="task-bar">
+      <h1>Gather / 14 May 2027</h1>
+      <div class="task-tools">
+        <label>
+          <input id="my-agenda" type="checkbox" /> My agenda
+        </label>
+        <button id="export-agenda">Export calendar</button>
+        <span id="agenda-status" role="status"></span>
       </div>
-      <p>
-        Friday, 14 May 2027
-        <br />
-        All times Europe/Zurich (CEST)
-      </p>
     </div>
     <div class="controls track-controls" data-controls hidden>
       {['all', 'Make', 'Think'].map((t) => (
@@ -85,6 +32,7 @@ const slots = [...new Set(posts.map((p) => p.metadata.startsAt))];
         </button>
       ))}
       <span class="result-count" data-results aria-live="polite"></span>
+      <span>All times Europe/Zurich</span>
     </div>
     <div class="schedule">
       {slots.map((slot) => (
@@ -119,6 +67,16 @@ const slots = [...new Set(posts.map((p) => p.metadata.startsAt))];
                     </a>
                   </h4>
                   <p>{p.summary}</p>
+                  <button
+                    class="task-action"
+                    data-agenda={p.slug}
+                    data-title={p.title}
+                    data-start={p.metadata.startsAt}
+                    data-end={p.metadata.endsAt}
+                    aria-pressed="false"
+                  >
+                    Add to my agenda
+                  </button>
                   <div class="session-speaker">
                     <span class="speaker-monogram" aria-hidden="true">
                       {p.metadata.speaker
@@ -141,18 +99,10 @@ const slots = [...new Set(posts.map((p) => p.metadata.startsAt))];
       No sessions on this track.
     </p>
   </section>
-  <section class="gather-close container">
-    <h2>
-      See you
-      <br />
-      <em>around the table.</em>
-    </h2>
-    <p>
-      This is an original fictional event. Use the starter to publish your own
-      program, session pages, and speaker details from Whiz.
-    </p>
-    <a class="button" href="https://github.com/whizblog/gather">
-      Build your gathering
-    </a>
-  </section>
+
+  <script
+    is:inline
+    type="module"
+    src={withBase('/workspace.js?v=task2')}
+  ></script>
 </Layout>
